@@ -13,7 +13,7 @@ class LinkedList:
         new_node = Node(data)  # สร้าง Node ใหม่
         new_node.next = self.head  # ต่อ Node ใหม่เข้ากับหัวเดิม
         self.head = new_node  # ย้าย head มาที่ Node ใหม่
-        self.size += 1
+        self.size += 1  # เพิ่มจำนวน Node
 
     def insert_end(self, data):
         new_node = Node(data)
@@ -26,7 +26,7 @@ class LinkedList:
                 current = current.next
             current.next = new_node  # ต่อ Node ใหม่ไว้ท้ายสุด
 
-        self.size += 1
+        self.size += 1  # เพิ่มจำนวน Node
 
     def delete_front(self):
         if self.head is None:  # ไม่มี Node ให้ลบ
@@ -34,7 +34,7 @@ class LinkedList:
 
         removed_data = self.head.data  # เก็บค่าก่อนเลื่อน head
         self.head = self.head.next  # ข้าม Node แรกไปยังตัวถัดไป
-        self.size -= 1
+        self.size -= 1  # ลดจำนวน Node
         return removed_data
 
     def delete_end(self):
@@ -44,7 +44,7 @@ class LinkedList:
         if self.head.next is None:  # มี Node เดียว
             removed_data = self.head.data
             self.head = None
-            self.size -= 1
+            self.size -= 1  # List กลับเป็นว่าง
             return removed_data
 
         current = self.head
@@ -53,27 +53,27 @@ class LinkedList:
 
         removed_data = current.next.data
         current.next = None  # ตัด Node สุดท้ายออก
-        self.size -= 1
+        self.size -= 1  # ลดจำนวน Node
         return removed_data
 
     def search(self, target):
-        current = self.head
+        current = self.head  # เริ่มค้นหาจาก Node แรก
         while current is not None:
-            if current.data == target:
+            if current.data == target:  # พบค่าที่ต้องการ
                 return True
-            current = current.next
-        return False
+            current = current.next  # ไปยัง Node ถัดไป
+        return False  # เดินจนครบแล้วยังไม่พบ
 
     def get_size(self):
-        return self.size
+        return self.size  # คืนจำนวน Node ปัจจุบัน
 
     def display(self):
-        current = self.head
-        values = []
+        current = self.head  # ใช้ตัวแปรเดิน โดยไม่เปลี่ยน head
+        values = []  # เก็บข้อความเพื่อแสดงผลต่อกัน
         while current is not None:
-            values.append(str(current.data))
-            current = current.next
-        print(" -> ".join(values) + " -> None")
+            values.append(str(current.data))  # เพิ่มข้อมูล Node นี้
+            current = current.next  # เดินไป Node ถัดไป
+        print(" -> ".join(values) + " -> None")  # None แสดงจุดจบของ List
 
 
 if __name__ == "__main__":
